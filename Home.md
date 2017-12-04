@@ -1,8 +1,16 @@
-This repository provides an example of a multi branch build pipelines in Jenkins, this is "Self building" in that the code for the pipeline is specified in the same repository (in the Jenkinsfile) as the code it builds into a deployable artefact. The build pipeline performs the following steps:
+This repository demonstrates the following:
 
-Checks a SSDT project out of GitHub
-Creates a DACPAC using msbuild from the SSDT project
-Finally it deploys the DACPAC to a SQL Server instance
-A more detailed overview of how to use this repo can be found in this blog post:
+- How to implement a multi-branch pipeline using Jenkins
+- How to detect the branch being built and spin up a "Side car" container for that branch are ensure that the host port the container maps to is not already in use
+
+The build pipeline in the Jenkins file carries out the following:
+
+1. Checks a SSDT project out of GitHub
+2. Creates a DACPAC using msbuild from the SSDT project
+3. Spins up a docker container using Microsofts Linux image (microsoft/mssql-server-linux:2017-GA) using the name of branch as part of the contain name in order to ensure that it is unique, it also uses the branch name in order to map port 1433 to a unique port on the host.
+4. Deploys the DACPAC to the container
+5. Removes the container
+
+A blog post to accompany this repo can be found at:
 
 https://chrisadkin.io/2017/08/31/jenkins-multi-branch-pipeline-builds-using-docker-containers-and-sql-server/
